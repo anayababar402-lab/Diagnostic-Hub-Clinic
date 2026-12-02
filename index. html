@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare Website Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; max-width: 1000px; margin: 0 auto; padding: 60px 24px; text-align: center; }
+  h1 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 800; color: #0f172a; }
+  p  { color: #64748b; margin-bottom: 50px; font-size: 1.1rem; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 40px 30px; text-align: left; box-shadow: 0 10px 25px rgba(0,0,0,0.03); display: flex; flex-direction: column; transition: 0.3s; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.08); }
+  .card h2 { font-size: 1.4rem; margin-bottom: 10px; color: #0f172a; }
+  .card p { font-size: 0.95rem; color: #64748b; margin-bottom: 25px; flex-grow: 1; }
+  .btn { display: inline-block; background: #0ea5e9; color: #fff; padding: 14px 24px; text-decoration: none; border-radius: 8px; font-weight: 600; text-align: center; transition: 0.2s; }
+  .btn:hover { background: #0284c7; }
+  .btn-green { background: #10b981; }
+  .btn-green:hover { background: #059669; }
+  .btn-warm { background: #8a9a85; }
+  .btn-warm:hover { background: #6d7a68; }
+  @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <h1>Healthcare Website Designs</h1>
+  <p>Clean, modern, and trustworthy websites designed specifically for the medical field.</p>
+  
+  <div class="grid">
+    <!-- General Clinic -->
+    <div class="card">
+      <h2>1. Diagnostic Hub</h2>
+      <p>A clean, bright, and professional layout for general clinics, diagnostic centers, and hospitals. Includes an online payment portal demo.</p>
+      <a href="clinic-general.html" class="btn">View General Clinic →</a>
+    </div>
+
+    <!-- Dental Clinic -->
+    <div class="card">
+      <h2>2. SmileCare Dental</h2>
+      <p>A friendly, approachable design with soft pastel colors. Perfect for dentists, orthodontists, and pediatric clinics.</p>
+      <a href="clinic-dental/" class="btn btn-green">View Dental Clinic →</a>
+    </div>
+
+    <!-- Wellness Clinic -->
+    <div class="card">
+      <h2>3. Serene Minds Wellness</h2>
+      <p>A calming, minimalist design with earthy tones. Ideal for therapists, psychiatrists, and mental health counseling centers.</p>
+      <a href="clinic-wellness/" class="btn btn-warm">View Wellness Clinic →</a>
+    </div>
+  </div>
+</body>
+</html>
