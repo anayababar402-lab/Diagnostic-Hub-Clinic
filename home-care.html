@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Care Service | Home Nursing, Elderly, Baby and Patient Care</title>
+<meta name="description" content="Professional home care: home nursing, elderly care, baby care and patient care. Book on WhatsApp or by phone.">
+<meta name="theme-color" content="#0F2742">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2742'/%3E%3Cpath d='M10 32 32 13l22 19v19H10z' fill='%23fff'/%3E%3Cpath d='M32 45c-8-5-11-9-11-13a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-3 8-11 13z' fill='%2314A38B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2742; --navy2:#17375D; --teal:#14A38B; --teal-d:#0E7C6B; --tint:#E6F5F2;
+  --bg:#F4F7FA; --line:#DCE4EC; --ink:#10202F; --muted:#556677; --wa:#0E7A43; --wa-d:#0A5F34;
+  --head:'Manrope',system-ui,'Segoe UI',Arial,sans-serif;
+  --body:'Source Sans 3',system-ui,'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--body);font-size:18px;line-height:1.6;color:var(--ink);background:#fff;-webkit-text-size-adjust:100%}
+svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);margin:0;color:var(--navy);line-height:1.15}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:10px;border:2px solid transparent;font:700 1rem var(--head);text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn{white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa-d)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.btn-line{border-color:var(--navy);color:var(--navy)}
+.btn-line:hover{background:var(--navy);color:#fff}
+.btn-sm{min-height:42px;padding:8px 18px;font-size:.95rem}
+
+/* utility bar + header */
+.util{background:var(--navy);color:#CFDAE6;font-size:.92rem}
+.util .wrap{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
+.util a{text-decoration:none;font-weight:600;color:#fff}
+header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 1.2rem var(--head);color:var(--navy)}
+.brand svg{width:38px;height:38px}
+nav{display:flex;align-items:center;gap:28px}
+nav a.l{text-decoration:none;font-weight:600;color:var(--muted)}
+nav a.l:hover{color:var(--navy)}
+
+/* hero */
+.hero{background:radial-gradient(900px 480px at 85% 10%,rgba(20,163,139,.28),transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:72px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{color:#fff;font-weight:800;font-size:clamp(2.2rem,4.8vw,3.5rem);letter-spacing:-.015em;margin-bottom:20px}
+.hero p.lead{font-size:1.2rem;color:#D3DEEA;max-width:46ch;margin:0 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:center;color:#E6EEF6;font-weight:500}
+.tick{width:22px;height:22px;border-radius:50%;background:var(--teal);display:grid;place-items:center;flex:none}
+.tick svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* booking card */
+.book{background:#fff;color:var(--ink);border-radius:18px;padding:30px;box-shadow:0 24px 60px rgba(4,16,32,.35)}
+.book h2{font-size:1.5rem;margin-bottom:6px}
+.book .hint{margin:0 0 20px;color:var(--muted);font-size:1rem}
+.field{margin-bottom:14px}
+label{display:block;font:700 .92rem var(--head);color:var(--navy);margin-bottom:6px}
+input,select,textarea{width:100%;font:1rem var(--body);color:var(--ink);padding:12px 14px;border:1.5px solid #C5D1DD;border-radius:10px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(20,163,139,.35);border-color:var(--teal)}
+.book .btn{width:100%;margin-top:4px}
+
+/* sections */
+section{padding:84px 0}
+.head{max-width:620px;margin-bottom:44px}
+h2.big{font-size:clamp(1.8rem,3.6vw,2.5rem);letter-spacing:-.01em;margin-bottom:12px}
+.sub{margin:0;color:var(--muted);font-size:1.1rem}
+
+/* services */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:28px 24px;background:#fff;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--teal);box-shadow:0 12px 30px rgba(15,39,66,.1)}
+.ico{width:54px;height:54px;border-radius:14px;background:var(--tint);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:28px;height:28px;stroke:var(--teal-d);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{margin:0 0 18px;color:var(--muted);flex:1}
+.card a{font:700 .98rem var(--head);color:var(--teal-d);text-decoration:none;border-bottom:2px solid transparent;align-self:flex-start}
+.card a:hover{border-bottom-color:var(--teal-d)}
+
+/* why */
+.why{background:var(--bg)}
+.why .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.panel{background:linear-gradient(160deg,var(--navy),var(--navy2));border-radius:22px;padding:36px;aspect-ratio:1/1;display:grid;place-items:center}
+.panel svg{width:100%;height:auto}
+.points{display:grid;gap:22px;margin-top:30px}
+.point{display:grid;grid-template-columns:28px 1fr;gap:16px}
+.point h3{font-size:1.15rem;margin-bottom:4px}
+.point p{margin:0;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;list-style:none;margin:0;padding:0;position:relative}
+.steps li{position:relative;padding-top:4px}
+.num{width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 1.3rem var(--head);margin-bottom:18px;position:relative;z-index:1}
+.steps li:not(:last-child)::before{content:"";position:absolute;top:30px;left:64px;right:-14px;height:2px;background:var(--line)}
+.steps h3{font-size:1.25rem;margin-bottom:6px}
+.steps p{margin:0;color:var(--muted);max-width:32ch}
+
+/* faq */
+.faq{background:var(--bg)}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font:700 1.05rem var(--head);color:var(--navy);display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--teal-d);flex:none}
+details[open] summary::after{content:"\2212"}
+details p{margin:0;padding:0 22px 20px;color:var(--muted)}
+
+/* cta */
+.cta-band{background:var(--teal-d);color:#fff;padding:64px 0}
+.cta-band .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta-band h2{color:#fff;font-size:clamp(1.6rem,3.2vw,2.2rem);margin-bottom:6px}
+.cta-band p{margin:0;color:#D5F0EA}
+.cta-band .btns{display:flex;flex-wrap:wrap;gap:12px}
+.cta-band .btn-wa{background:#fff;color:var(--wa)}
+.cta-band .btn-wa:hover{background:#EAF7F1}
+
+/* footer */
+footer{background:var(--navy);color:#B9C7D6;padding:56px 0 28px;font-size:1rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.14)}
+footer h3{color:#fff;font-size:1.05rem;margin-bottom:14px}
+footer .brand{color:#fff;margin-bottom:12px}
+footer p{margin:0;max-width:36ch}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .copy{padding-top:22px;font-size:.92rem}
+
+.bar{display:none}
+
+@media (max-width:980px){
+  .grid4{grid-template-columns:1fr 1fr}
+  .hero .wrap,.why .wrap,.faq .wrap{grid-template-columns:1fr;gap:40px}
+  .panel{max-width:420px;aspect-ratio:auto}
+}
+@media (max-width:700px){
+  body{font-size:17px;padding-bottom:74px}
+  .util .wrap span{display:none}
+  .util .wrap{justify-content:center}
+  nav a.l,nav .btn{display:none}
+  section{padding:56px 0}
+  .hero{padding:44px 0 52px}
+  .grid4,.steps,footer .cols{grid-template-columns:1fr}
+  .steps li:not(:last-child)::before{display:none}
+  .book{padding:24px 20px}
+  .cta-band .wrap{flex-direction:column;align-items:flex-start}
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+  .bar .btn{min-height:46px;padding:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="util">
+  <div class="wrap">
+    <span>Home nursing, elderly care, baby care and patient care</span>
+    <a href="tel:+923429326579">Call +92 342 9326579</a>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Home Care Service, back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0F2742"/><path d="M10 32 32 13l22 19v19H10z" fill="#fff"/><path d="M32 45c-8-5-11-9-11-13a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-3 8-11 13z" fill="#14A38B"/></svg>
+      Home Care Service
+    </a>
+    <nav aria-label="Main">
+      <a class="l" href="#services">Services</a>
+      <a class="l" href="#why">Why us</a>
+      <a class="l" href="#how">How it works</a>
+      <a class="l" href="#faq">FAQ</a>
+      <a class="btn btn-wa btn-sm" href="https://wa.me/923429326579?text=Hello%2C%20I%20would%20like%20to%20book%20a%20home%20care%20service." target="_blank" rel="noopener">WhatsApp us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Professional home care for the people you love</h1>
+        <p class="lead">Nursing, elderly, baby and patient care delivered at home, with patience, respect and a simple way to book.</p>
+        <div class="cta">
+          <a class="btn btn-wa" href="https://wa.me/923429326579?text=Hello%2C%20I%20would%20like%20to%20book%20a%20home%20care%20service." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A10 10 0 1 1 22 12c0 5.5-4.5 10-10 10zm5.5-7.5c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
+            Book on WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="tel:+923429326579">Call us</a>
+        </div>
+        <ul class="checks">
+          <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></span>Care in the comfort of your own home</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></span>Services for every age, from babies to elders</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></span>Quick booking by WhatsApp or phone call</li>
+        </ul>
+      </div>
+
+      <form class="book" id="bookForm" aria-labelledby="book-h">
+        <h2 id="book-h">Book a service</h2>
+        <p class="hint">Fill this in and WhatsApp opens with your message ready to send.</p>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Full name" required>
+        </div>
+        <div class="field">
+          <label for="service">Service needed</label>
+          <select id="service" name="service">
+            <option>Home Nursing</option>
+            <option>Elderly Care</option>
+            <option>Baby Care</option>
+            <option>Patient Care</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="details">Details (optional)</label>
+          <textarea id="details" name="details" placeholder="Your area, when you need care, anything we should know"></textarea>
+        </div>
+        <button class="btn btn-wa" type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <section id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="big" id="services-h">Care for every member of the family</h2>
+        <p class="sub">Choose the service you need and message us. We will guide you from there.</p>
+      </div>
+      <div class="grid4">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg></div>
+          <h3>Home Nursing</h3>
+          <p>Nursing support at home, so recovery can happen in a familiar and comfortable place.</p>
+          <a href="#" data-service="Home Nursing">Ask on WhatsApp</a>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 16 3 12.500 3 9.500A4.500 4.500 0 0 1 12 8a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11z"/></svg></div>
+          <h3>Elderly Care</h3>
+          <p>Patient and respectful help for older family members with their daily routines.</p>
+          <a href="#" data-service="Elderly Care">Ask on WhatsApp</a>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14.500a5 5 0 0 0 8 0M9 9.500h.01M15 9.500h.01"/></svg></div>
+          <h3>Baby Care</h3>
+          <p>Gentle and attentive care for your baby while you rest, work or take care of other things.</p>
+          <a href="#" data-service="Baby Care">Ask on WhatsApp</a>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.800"/></svg></div>
+          <h3>Patient Care</h3>
+          <p>Steady help and company for patients who need support throughout the day at home.</p>
+          <a href="#" data-service="Patient Care">Ask on WhatsApp</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="panel" aria-hidden="true">
+        <svg viewBox="0 0 300 300" role="img">
+          <circle cx="150" cy="150" r="118" fill="#1F4676"/>
+          <circle cx="150" cy="150" r="82" fill="#265489"/>
+          <path d="M72 160 150 92l78 68z" fill="#14A38B"/>
+          <rect x="92" y="156" width="116" height="84" rx="6" fill="#fff"/>
+          <path d="M150 214c-10-6-14-11-14-16a7.500 7.500 0 0 1 14-3.500 7.500 7.500 0 0 1 14 3.500c0 5-4 10-14 16z" fill="#14A38B"/>
+          <rect x="140" y="224" width="20" height="16" rx="2" fill="#0F2742"/>
+          <circle cx="150" cy="130" r="13" fill="#fff"/>
+          <path d="M150 138c-6.500-4-9-7-9-10a4.500 4.500 0 0 1 9-2 4.500 4.500 0 0 1 9 2c0 3-2.500 6-9 10z" fill="#E2574C"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="big" id="why-h">Why families choose home care</h2>
+        <p class="sub">Care works best when it is calm, kind and easy to arrange.</p>
+        <div class="points">
+          <div class="point"><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><div><h3>Comfort of home</h3><p>Your loved one stays in familiar surroundings, close to family.</p></div></div>
+          <div class="point"><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><div><h3>Kind and respectful</h3><p>Every person is treated with patience, dignity and warmth.</p></div></div>
+          <div class="point"><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><div><h3>Care that fits your needs</h3><p>Tell us what is needed and we arrange the service around your family.</p></div></div>
+          <div class="point"><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><div><h3>Easy to reach</h3><p>A quick WhatsApp message or phone call is all it takes to begin.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="big" id="how-h">How booking works</h2>
+        <p class="sub">Three simple steps. No long forms and no waiting.</p>
+      </div>
+      <ol class="steps">
+        <li><div class="num">1</div><h3>Message or call</h3><p>Reach us on WhatsApp or by phone, whichever is easier for you.</p></li>
+        <li><div class="num">2</div><h3>Tell us what you need</h3><p>Share who needs care and what kind of help would make things easier.</p></li>
+        <li><div class="num">3</div><h3>Care at your home</h3><p>We arrange the care you asked for, right where your family is comfortable.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div>
+        <h2 class="big" id="faq-h">Common questions</h2>
+        <p class="sub">Not sure about something? Ask us on WhatsApp.</p>
+      </div>
+      <div>
+        <details open><summary>How do I book a service?</summary><p>Use the booking form on this page, or message or call us. Tell us which service you need and we will reply with the next steps.</p></details>
+        <details><summary>Where is the care provided?</summary><p>Care is provided at your home, so the patient or family member stays in a comfortable and familiar place.</p></details>
+        <details><summary>Can I choose the service I need?</summary><p>Yes. You can choose home nursing, elderly care, baby care or patient care, and tell us any details that matter to you.</p></details>
+        <details><summary>Which areas do you serve?</summary><p>Send us your area on WhatsApp and we will confirm whether we can help you there.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>Need care at home?</h2>
+        <p>Send us a message or call. We are happy to answer your questions.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-wa" href="https://wa.me/923429326579?text=Hello%2C%20I%20would%20like%20to%20book%20a%20home%20care%20service." target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+923429326579">Call now</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><path d="M10 32 32 13l22 19v19H10z" fill="#0F2742"/><path d="M32 45c-8-5-11-9-11-13a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-3 8-11 13z" fill="#14A38B"/></svg>
+          Home Care Service
+        </a>
+        <p>Professional home care for babies, patients and elders, delivered with kindness.</p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li>Home Nursing</li><li>Elderly Care</li><li>Baby Care</li><li>Patient Care</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="https://wa.me/923429326579" target="_blank" rel="noopener">WhatsApp: +92 342 9326579</a></li>
+          <li><a href="tel:+923429326579">Call: +92 342 9326579</a></li>
+          <li><a href="tel:+923088513266">Call: +92 308 8513266</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">&copy; 2026 Home Care Service. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-wa" href="https://wa.me/923429326579?text=Hello%2C%20I%20would%20like%20to%20book%20a%20home%20care%20service." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-line" href="tel:+923429326579">Call</a>
+</div>
+
+<script>
+(function(){
+  var num = '923429326579';
+  function open(text){
+    window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  }
+  var form = document.getElementById('bookForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var service = form.service.value;
+    var details = form.details.value.trim();
+    var msg = 'Hello, I would like to book ' + service + '.\nName: ' + name;
+    if (details) msg += '\nDetails: ' + details;
+    open(msg);
+  });
+  var links = document.querySelectorAll('[data-service]');
+  for (var i = 0; i < links.length; i++){
+    links[i].addEventListener('click', function(e){
+      e.preventDefault();
+      open('Hello, I would like to know more about ' + this.getAttribute('data-service') + '.');
+    });
+  }
+})();
+</script>
+</body>
+</html>
